@@ -1,0 +1,5 @@
+package com.www.ihub.courseclient;
+
+public interface CourseServiceClient {
+
+}

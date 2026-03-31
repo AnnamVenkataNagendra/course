@@ -1,0 +1,27 @@
+package www.ihub.com.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+import www.ihub.com.entity.UserEntity;
+import www.ihub.com.repo.UserRepo;
+
+@Service
+public class UserService
+{
+
+    @Autowired
+    private UserRepo userRepo;
+
+    @Autowired
+    private BCryptPasswordEncoder encoder;
+
+    public String registerUserData(UserEntity user)
+    {
+           userRepo.save(user);
+
+            return  "User Data is saved";
+
+    }
+
+}

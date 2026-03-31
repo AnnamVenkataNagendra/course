@@ -1,0 +1,33 @@
+package com.example.authservice.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.www.ihub.dto.UserDto;
+
+
+@Service
+public class AuthServiceToUserServiceCaller 
+{
+	
+	@Autowired
+	private RestTemplate restTemplate;
+
+	public UserDto dto(String name) {
+		
+		  String url = "http://localhost:9092/user/name/" + name;
+		  try {
+	            UserDto userDto = restTemplate.getForObject(url, UserDto.class);
+	            if (userDto == null) {
+	                throw new RuntimeException("User not found in user-service");
+	            }
+	            return userDto;
+	        } catch (Exception e) {
+	            throw new RuntimeException("Failed to call user-service: " + e.getMessage());
+	        }
+		
+	}
+
+}

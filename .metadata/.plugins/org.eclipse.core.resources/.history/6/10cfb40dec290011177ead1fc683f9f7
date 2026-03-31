@@ -1,0 +1,40 @@
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+          - id: user-login-service
+            uri: lb://user-login-service
+            predicates:
+            - path=/user/**/
+
+          - id: enrollment-service
+            uri: lb//enrollment-service
+            predicates:
+            - path=/enroll/**/
+
+          - id: user-service
+            uri: lb//user-service
+            predicates:
+            - path=/users/**/
+
+          - id: course-service
+            uri: lb//course-service
+            predicates:
+            - path=/course/**/
+
+          - id: 
+            uri:
+            predicates:
+            - path=/message/**
+               
+               
+
+              
+      
+
+
+           
+              

@@ -1,0 +1,27 @@
+package com.www.ihub.dto;
+
+public class LoginRequest
+{
+	private String name;
+	
+	private String LoginRequest;
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getLoginRequest() {
+		return LoginRequest;
+	}
+
+	public void setLoginRequest(String loginRequest) {
+		LoginRequest = loginRequest;
+	}
+	
+	
+
+}

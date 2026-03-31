@@ -1,0 +1,13 @@
+package com.www.ihub.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "enrollmen")
+public class EnrollmenEntity {
+
+	private Long id;
+	
+	private 
+}

@@ -1,0 +1,22 @@
+package com.www.ihub.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.www.ihub.dto.CourseDto;
+import com.www.ihub.repo.CourseRepo;
+
+@Service
+public class CourseService 
+{
+	
+	@Autowired
+	private final CourseRepo repo;
+	
+	public CourseDto courseDto(CourseDTO courseDTO) {
+		
+	}
+	
+	
+
+}

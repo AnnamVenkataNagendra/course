@@ -1,0 +1,12 @@
+package com.www.ihub.courseclient;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.www.ihub.dto.CourseServiceDto;
+
+@FeignClient(name ="Course_Service", url = "http://localhost:9093")
+public interface CourseServiceClient {
+
+	CourseServiceDto getCourseById(@PathVariable Long id);
+}

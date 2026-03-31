@@ -1,0 +1,71 @@
+package com.www.ihub.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.www.ihub.courseclient.CourseServiceClient;
+import com.www.ihub.dto.EnrollmenDto;
+import com.www.ihub.dto.UserServiceDto;
+import com.www.ihub.entity.EnrollmentEntity;
+import com.www.ihub.repo.EnrollmenRepo;
+import com.www.ihub.userclient.UserServiceClient;
+
+@Service
+public class EnrollmenService
+{
+	
+	@Autowired
+	private EnrollmenRepo repo;
+	
+	@Autowired
+	private UserServiceClient serviceClient;
+	
+	@Autowired
+	private CourseServiceClient courseServiceClient;
+	
+	public EnrollmenDto dto(EnrollmenDto enrollmenDto) {
+		
+		UserServiceDto serviceDto;
+		try {
+			serviceDto=serviceClient.getUserById(enrollmenDto.getUserid());
+			
+		}
+		catch (Exception e) {
+			throw new RuntimeException("User not found");
+		}
+		
+		try {
+		
+			courseServiceClient.getCourseById(enrollmenDto.getCourseid());
+		}
+		catch (Exception e) {	
+			throw new RuntimeException("Course not found");
+		}
+		
+		 EnrollmentEntity entity=new EnrollmentEntity();
+		 entity.setUserid(serviceDto.getId());
+		 entity.setCourseid(enrollmenDto.getCourseid());
+		 repo.save(entity);
+		 
+		 return enrollmenDto;
+		
+	}
+	
+	public List<EnrollmenDto>enrollmenDtos(Long id){
+		
+		List<EnrollmentEntity>enrollmentEntities=repo.findByUserId(id);
+		
+		List<EnrollmenDto>list=new ArrayList<>();
+		
+		for(EnrollmentEntity e: enrollmentEntities) {
+			
+			list.add(new EnrollmenDto(e));
+		}
+		return list;
+		
+	}
+	
+}

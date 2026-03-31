@@ -1,0 +1,38 @@
+package com.www.ihub.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.www.ihub.client.CourseClient;
+import com.www.ihub.client.UserClient;
+import com.www.ihub.dto.CourseDTO;
+import com.www.ihub.dto.EntityEnroll;
+import com.www.ihub.dto.UserDTO;
+import com.www.ihub.entity.EnrollmenEntity;
+import com.www.ihub.repo.EnrollmenRepo;
+
+@Service
+public class EnrollmenService
+{
+	@Autowired
+	private EnrollmenRepo repo;
+	
+	@Autowired
+	private UserClient userClient;
+	
+	@Autowired
+	private CourseClient courseClient;
+	
+	public  getUser(EntityEnroll entityEnroll) {
+		
+	    EnrollmenEntity enrollmenEntity = new EnrollmenEntity();
+
+	    enrollmenEntity.setUserId(entityEnroll.getUserId());
+	    enrollmenEntity.setCourseId(entityEnroll.getCourseId());
+
+	    EnrollmenEntity saveEntity = repo.save(enrollmenEntity);
+
+	    
+	}
+}

@@ -1,0 +1,33 @@
+package com.www.ihub.dto;
+
+import com.www.ihub.entity.EnrollmentEntity;
+
+public class EnrollmenDto
+{
+	private Long courseid;
+	
+	private Long userid;
+	
+    public EnrollmenDto(EnrollmentEntity enrollmentEntity){
+    	this.courseid=enrollmentEntity.getCourseid();
+    	this.userid=enrollmentEntity.getUserid();
+    }
+
+	public Long getCourseid() {
+		return courseid;
+	}
+
+	public void setCourseid(Long courseid) {
+		this.courseid = courseid;
+	}
+
+	public Long getUserid() {
+		return userid;
+	}
+
+	public void setUserid(Long userid) {
+		this.userid = userid;
+	}
+
+	
+}

@@ -1,0 +1,8 @@
+package com.www.ihub.dto;
+
+public class CourseServiceDto {
+
+	private Long id;
+	
+	private String title;
+}

@@ -1,0 +1,118 @@
+package com.www.ihub.controller;
+
+
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.authservice.service.AuthServiceToUserServiceCaller;
+import com.www.ihub.clientEnrollement.EnrollmentClient;
+import com.www.ihub.dto.LoginRequest;
+import com.www.ihub.dto.UserDto;
+import com.www.ihub.enrollement.EnrollmentDTO;
+import com.www.ihub.entity.Customer;
+import com.www.ihub.service.CustomerService;
+import com.www.ihub.token.CustomerToken;
+
+@RestController
+@RequestMapping("/user")
+@CrossOrigin(origins = "http://localhost:5173")
+public class CustomerController {
+
+
+
+	@Autowired
+	private CustomerService customerService;
+	
+	@Autowired
+	private AuthenticationManager authentication;
+	
+	@Autowired
+	private CustomerToken customerToken;
+
+	@Autowired
+	private AuthServiceToUserServiceCaller caller;
+
+	@Autowired
+	private EnrollmentClient client;
+  
+	@PostMapping("/register")
+	public ResponseEntity<String> customer(@RequestBody Customer customer) {
+		
+		String success=customerService.customer(customer);
+		
+		System.out.println(success);
+		
+		if(success!=null) {
+			
+			return new ResponseEntity<>(success, HttpStatus.CREATED);
+		}
+		else{
+			return new ResponseEntity<>(success, HttpStatus.BAD_REQUEST); 
+		}	
+	}
+
+	
+	@PostMapping("/login")
+	public ResponseEntity<?> entity(@RequestBody LoginRequest req)
+	{
+		UsernamePasswordAuthenticationToken token=
+				new UsernamePasswordAuthenticationToken(req.getcName(), req.getcPwd());
+		
+		Authentication auth=authentication.authenticate(token);
+		
+		if(auth.isAuthenticated()) {
+		
+			User user=(User)auth.getPrincipal();
+			
+			String username = user.getUsername();
+						
+			String jwt = customerToken.generateToken(username);
+
+			UserDto dto=caller.dto(username);
+			
+			List<EnrollmentDTO> enrollmentDTOs=client.getUserById(dto.getId());
+			
+			 return ResponseEntity.ok(
+		                java.util.Map.of(
+		                        "token", jwt,
+		                        "user", dto,
+		                        "enrollmentDTOs", enrollmentDTOs
+		                ));
+		}
+		else {
+			 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
+		 }
+	}
+	
+	@GetMapping("/message")
+	public String string()
+	{
+		return "Welcome To Jwt";
+	}
+	
+	@GetMapping("/name/{name}")
+	public UserDto dto(@PathVariable String name) {
+		return caller.dto(name);
+	}
+	
+	@GetMapping("/user/{id}")
+	public List<EnrollmentDTO>enrollmentDTOs(Long id){
+		return customerService.enrollmentDTOs(id);
+	}
+
+}

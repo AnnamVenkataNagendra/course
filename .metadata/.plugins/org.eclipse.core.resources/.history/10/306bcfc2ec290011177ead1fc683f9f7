@@ -1,0 +1,48 @@
+
+spring:
+  cloud:
+    gateway:
+       routes:
+          - id: user-login-service
+            uri: lb://user-login-service
+            predicates:
+            - path=/user/**/
+
+          - id: enrollment-service
+            uri: lb://enrollment-service
+            predicates:
+            - path=/enroll/**/
+
+          - id: user-service
+            uri: lb://user-service
+            predicates:
+            - path=/users/**/
+
+          - id: course-service
+            uri: lb://course-service
+            predicates:
+            - path=/course/**/
+
+          - id: notification-service
+            uri: lb://notification-service
+            predicates:
+            - path=/message/**
+  application:
+    name: api-gateway
+ 
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+               
+
+              
+      
+
+
+           
+              

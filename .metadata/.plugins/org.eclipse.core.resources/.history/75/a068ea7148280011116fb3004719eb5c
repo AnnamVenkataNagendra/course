@@ -1,0 +1,16 @@
+package com.www.ihub.entity;
+
+import java.time.LocalDateTime;
+
+public class EnrollmentEntity {
+
+	private Long id;
+	
+	private Long userid;
+	
+	private Long courseId;
+	
+	private LocalDateTime  dateTime;
+	
+	
+}

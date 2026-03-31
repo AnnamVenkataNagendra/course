@@ -1,0 +1,21 @@
+package com.www.ihub.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.www.ihub.dto.EnrollmenDto;
+
+@RestController
+@RequestMapping("/enrollments")
+public class EnrollmenController
+{
+	
+	@PostMapping("/enroll")
+	public ResponseEntity<EnrollmenDto> entity(EnrollmenDto enrollmenDto)
+	{
+		
+	}
+
+}

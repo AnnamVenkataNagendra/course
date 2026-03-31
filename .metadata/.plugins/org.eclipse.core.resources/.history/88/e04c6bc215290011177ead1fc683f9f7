@@ -1,0 +1,10 @@
+package com.www.ihub.dto;
+
+public class UserDTO
+{
+	
+	private Long id;
+	
+	
+
+}

@@ -1,0 +1,20 @@
+package com.www.ihub;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class CorsConfig {
+	  @Bean
+	    public CorsWebFilter corsWebFilter() {
+	        CorsConfiguration config = new CorsConfiguration();
+	        config.setAllowCredentials(true);
+	        config.addAllowedOriginPattern("*"); // allow all origins
+	        config.addAllowedHeader("*");        // allow all headers
+	        config.addAllowedMethod("*");        // allow GET, POST, etc.
+
+	        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+	        source.registerCorsConfiguration("/**", config);
+	        return new CorsWebFilter(source);
+	    }
+	}

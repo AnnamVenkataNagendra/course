@@ -1,0 +1,23 @@
+package www.ihub.com.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "user")
+public class UserEntity {
+
+	
+	private int Cid;
+	
+	private String cName;
+	
+	private String cEmail;
+	
+	private String cPwd;
+	
+	provate String cRole;
+	
+	
+	
+}

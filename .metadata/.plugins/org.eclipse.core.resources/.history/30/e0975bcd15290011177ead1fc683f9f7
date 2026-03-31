@@ -1,0 +1,11 @@
+package com.www.ihub.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@FeignClient(name = "user-service", url = "http://localhost:9093")
+public interface UserClient {
+
+	@GetMapping("/users/fetch/{id}")
+	
+}

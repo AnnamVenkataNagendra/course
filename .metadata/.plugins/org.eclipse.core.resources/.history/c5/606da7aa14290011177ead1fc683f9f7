@@ -1,0 +1,9 @@
+package com.www.ihub.dto;
+
+public class EntityEnroll {
+
+	private Long courseId;
+	
+	private Long userId;
+	
+}

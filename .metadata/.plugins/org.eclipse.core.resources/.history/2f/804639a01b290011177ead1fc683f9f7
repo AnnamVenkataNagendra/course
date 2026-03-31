@@ -1,0 +1,11 @@
+package com.www.ihub.dto;
+
+public class ResponseDTO
+{
+	
+	private Long enrollmentId;
+	
+	private Long userId;
+    private Long courseId;
+
+}

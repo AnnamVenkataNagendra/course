@@ -1,0 +1,62 @@
+package com.www.ihub.service;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.www.ihub.client.CourseClient;
+import com.www.ihub.client.UserClient;
+import com.www.ihub.dto.CourseDTO;
+import com.www.ihub.dto.EntityEnroll;
+import com.www.ihub.dto.ResponseDTO;
+import com.www.ihub.dto.UserDTO;
+import com.www.ihub.entity.EnrollmentEntity;
+import com.www.ihub.repo.EnrollmenRepo;
+
+@Service
+public class EnrollmenService
+{
+	@Autowired
+	private EnrollmenRepo repo;
+	
+	@Autowired
+	private UserClient userClient;
+	
+	@Autowired
+	private CourseClient courseClient;
+	
+	public ResponseDTO enroll(EntityEnroll entityEnroll) {
+		
+	    
+	    UserDTO user=userClient.getUserById(entityEnroll.getUserId());
+	    if(user== null)throw new RuntimeException("User not found");
+	    
+	    CourseDTO course=courseClient.getCourseById(entityEnroll.getCourseId());
+	    if(course== null)throw new RuntimeException("Course not found");
+	    
+	    
+	    EnrollmentEntity saved=new EnrollmentEntity();
+	    
+	    saved.setUserId(user.getId());
+	    
+	    saved.setCourseId(entityEnroll.getCourseId());
+	    
+	    saved=repo.save(saved);
+	    
+		return new ResponseDTO(saved.getId(),user,course ) ;
+	}
+	
+	public EnrollmentEntity getEnrollment(Long id) 
+	{
+		Optional<EnrollmentEntity> optional=repo.findById(id);
+		
+		if(optional.isPresent()) {
+			return optional.get();
+		}
+		else {
+			return optional.orElseThrow(()->new RuntimeException("Id not found"));
+		}
+	}
+	
+}

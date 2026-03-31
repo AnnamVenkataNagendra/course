@@ -1,0 +1,26 @@
+package com.example.authservice.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.www.ihub.dto.UserDto;
+
+
+@Service
+public class AuthServiceToUserServiceCaller 
+{
+	
+	@Autowired
+	private RestTemplate restTemplate;
+	
+	public String dto(String name) {
+		
+		String Auth_Service="http://localhost:9092/user/name/"+name;
+		
+		UserDto userDto=restTemplate.getForObject(Auth_Service, UserDto.class);
+		
+		return userDto;
+	}
+
+}

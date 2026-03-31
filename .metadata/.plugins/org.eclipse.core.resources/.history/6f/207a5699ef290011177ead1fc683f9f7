@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: user-login-service
+              uri: lb://user-login-service
+              predicates:
+                - Path=/user/**
+
+            - id: enrollment-service
+              uri: lb://enrollment-service
+              predicates:
+                - Path=/enroll/**
+
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/users/**
+
+            - id: course-service
+              uri: lb://course-service
+              predicates:
+                - Path=/course/**
+
+            - id: notification-service
+              uri: lb://notification-service
+              predicates:
+                - Path=/message/**
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+
+server:
+  port: 9091

@@ -1,0 +1,9 @@
+package com.www.ihub.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient(name = "course-service", url = "http://localhost:9093")
+public interface CourseClient 
+{
+
+}

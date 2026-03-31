@@ -1,0 +1,67 @@
+package com.www.ihub.token;
+
+import java.util.*;
+
+import javax.crypto.SecretKey;
+
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Component;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
+
+@Component
+public class CustomerToken
+{
+	private static final String SECRET = "my-super-secret-key-my-super-secret-key";
+	private final SecretKey secretKey = Keys.hmacShaKeyFor(SECRET.getBytes());
+	
+	public String generateToken(String token) {
+		String jwt=Jwts.builder()
+				.setSubject(token)
+				.setIssuedAt(new Date())
+				.setExpiration(new Date(System.currentTimeMillis()+ 1000 * 60 * 60))
+				.signWith(secretKey, SignatureAlgorithm.HS256)
+				.compact();
+		
+		System.out.println("Generated Token: " + jwt);
+
+		return jwt;
+	}
+	
+	public String extractUserName(String token) {
+		 try {
+		       String jwt= Jwts.parserBuilder()
+		                .setSigningKey(secretKey)
+		                .build()
+		                .parseClaimsJws(token)
+		                .getBody()
+		                .getSubject();
+		       System.out.println("VALIDATING WITH SECRET: " + jwt);
+		       return jwt;
+		    } catch (Exception e) {
+		        System.out.println("JWT Error: " + e.getMessage());
+		        throw e;
+		    }
+	}
+	
+	@SuppressWarnings("unused")
+	private Date getExpiratio(String token) {
+		return Jwts.parserBuilder()
+				.setSigningKey(secretKey)
+				.build()
+				.parseClaimsJws(token)
+				.getBody()
+				.getExpiration();
+		
+	}
+	
+	public boolean validateToken(UserDetails details, String token) {
+		
+		return details.getUsername().equals(extractUserName(token)) && getExpiratio(token).after(new Date());
+		
+	}
+	
+	
+}

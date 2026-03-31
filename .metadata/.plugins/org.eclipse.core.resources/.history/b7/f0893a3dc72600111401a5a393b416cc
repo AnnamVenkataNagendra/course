@@ -1,0 +1,31 @@
+package com.www.ihub.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.www.ihub.entiry.User;
+import com.www.ihub.repo.UserRepository;
+
+@Service
+public class UserService {
+
+	@Autowired
+	private UserRepository repository;
+	
+	public User user(User user) {
+		return repository.save(user);
+	}
+	
+	public User getUserEmail(String email) {
+		
+		
+	}
+	
+	public List<User> list()
+	{
+		return repository.findAll();
+	}
+	
+}

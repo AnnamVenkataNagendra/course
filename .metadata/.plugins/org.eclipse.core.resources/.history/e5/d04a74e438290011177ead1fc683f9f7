@@ -1,0 +1,12 @@
+package com.www.ihub.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@FeignClient(name = "notification-service", url = "http://localhost:9095")
+public interface NotificationClient {
+
+	@GetMapping("/message/send")
+	
+	
+}

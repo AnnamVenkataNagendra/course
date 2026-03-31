@@ -1,0 +1,49 @@
+package com.www.ihub.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.www.ihub.client.CourseClient;
+import com.www.ihub.client.UserClient;
+import com.www.ihub.dto.CourseDTO;
+import com.www.ihub.dto.EntityEnroll;
+import com.www.ihub.dto.ResponseDTO;
+import com.www.ihub.dto.UserDTO;
+import com.www.ihub.entity.EnrollmenEntity;
+import com.www.ihub.repo.EnrollmenRepo;
+
+@Service
+public class EnrollmenService
+{
+	@Autowired
+	private EnrollmenRepo repo;
+	
+	@Autowired
+	private UserClient userClient;
+	
+	@Autowired
+	private CourseClient courseClient;
+	
+	public ResponseDTO enroll(EnrollmenEntity enrollmenEntity) {
+		
+	    
+	    UserDTO user=userClient.getUserById(enrollmenEntity.getUserId());
+	    if(user== null)throw new RuntimeException("User not found");
+	    
+	    CourseDTO course=courseClient.getCourseById(enrollmenEntity.getCourseId());
+	    if(course== null)throw new RuntimeException("Course not found");
+	    
+	    
+	    EnrollmenEntity saved=new EnrollmenEntity();
+	    
+	    saved.setUserId(user.getId());
+	    
+	    saved.setCourseId(enrollmenEntity.getCourseId());
+	    
+	    saved=repo.save(saved);
+	    
+		return new ResponseDTO(saved.getId(),user,course ) ;
+	}
+	
+	
+}

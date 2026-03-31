@@ -1,0 +1,13 @@
+package com.www.ihub.dto;
+
+
+public class EnrollmenDto
+{
+	
+	
+	private Long id;
+	
+	private Long userid;
+	
+
+}

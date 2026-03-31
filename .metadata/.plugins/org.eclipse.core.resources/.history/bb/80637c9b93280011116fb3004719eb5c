@@ -1,0 +1,15 @@
+package com.www.ihub.userclient;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.www.ihub.dto.UserServiceDto;
+
+@FeignClient(name = "user-service",url="http://localhost:9092")
+public interface UserServiceClient
+{
+
+	@GetMapping("/user/{id}")
+	UserServiceDto getUserById(@PathVariable Long id);
+}

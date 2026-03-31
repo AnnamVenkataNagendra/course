@@ -1,0 +1,5 @@
+package www.ihub.com.entity;
+
+public class UserEntity {
+
+}

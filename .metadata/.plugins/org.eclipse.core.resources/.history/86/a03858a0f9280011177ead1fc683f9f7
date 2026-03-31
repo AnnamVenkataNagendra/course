@@ -1,0 +1,11 @@
+package com.www.ihub.clientEnrollement;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient(name = "enrollment-service", url = "http://localhost:9094")
+public interface EnrollmentClient 
+{
+	
+	
+
+}

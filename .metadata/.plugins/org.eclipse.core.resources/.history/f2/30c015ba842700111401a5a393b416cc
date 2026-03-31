@@ -1,0 +1,14 @@
+package com.www.ihub.entity;
+
+
+public class CourseEntity {
+
+	private int id;
+	
+	private String title;
+	
+	private String description;
+	
+	private Long price;
+	
+}

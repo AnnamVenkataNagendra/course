@@ -1,0 +1,5 @@
+package com.www.ihub.client;
+
+public interface NotificationClient {
+
+}

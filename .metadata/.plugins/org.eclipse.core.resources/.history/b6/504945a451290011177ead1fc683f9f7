@@ -1,0 +1,11 @@
+package com.www.ihub.fetchdetails;
+
+public class EnrollmentResponseDTO 
+{
+	
+	private Long enrollmentId;
+    private UserDTO user;
+    private CourseDTO course;
+    private String message;
+
+}

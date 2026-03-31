@@ -1,0 +1,17 @@
+package com.www.ihub.clientEnrollement;
+
+import java.util.List;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.www.ihub.enrollement.EnrollmentDTO;
+
+@FeignClient(name = "enrollment-service")
+public interface EnrollmentClient 
+{
+	@GetMapping("/enrollments/user/{id}")
+	List<EnrollmentDTO> getUserById(@PathVariable Long id);
+
+}
