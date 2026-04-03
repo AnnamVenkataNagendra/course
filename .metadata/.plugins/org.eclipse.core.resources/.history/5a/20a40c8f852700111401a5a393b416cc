@@ -1,5 +1,0 @@
-package com.www.ihub.repo;
-
-public interface CourseRepo {
-
-}
